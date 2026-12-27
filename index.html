@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <title>517 — Архив 01</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 36px 18px;
+      display: grid; place-items: center; background: #050505; color: #f2f2f2;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    main { width: min(100%, 620px); text-align: center; }
+    .logo { font-size: 58px; line-height: 1; }
+    .brand { margin-top: 12px; font-size: 30px; letter-spacing: .32em; padding-left: .32em; }
+    .archive-title { margin: 54px 0 14px; font-size: 13px; letter-spacing: .38em; font-weight: 400; color: #bdbdbd; }
+    .statement { margin: 0; font-size: 17px; letter-spacing: .12em; line-height: 1.8; }
+    .frame {
+      position: relative; width: min(100%, 430px); height: 250px; margin: 54px auto 30px;
+      border: 1px solid #454545;
+    }
+    .start {
+      position: absolute; top: -8px; left: -8px; width: 0; height: 0;
+      border-left: 7px solid transparent; border-right: 7px solid transparent;
+      border-bottom: 12px solid #dedede; transform: rotate(45deg);
+    }
+    .symbol { position: absolute; color: #a9a9a9; font: 14px/1 monospace; user-select: none; }
+    /* Считывание по периметру от маркера; заметный интервал разделяет две цифры. */
+    .s1 { top: -7px; left: 9%; }
+    .s2 { top: -7px; left: 20%; }
+    .s3 { top: -7px; left: 31%; }
+    .s4 { top: -7px; left: 42%; }
+    .s5 { top: -7px; left: 53%; }
+    .s6 { top: -7px; left: 76%; }
+    .s7 { top: 22%; right: -5px; }
+    .s8 { top: 43%; right: -5px; }
+    .s9 { top: 64%; right: -5px; }
+    .s10 { bottom: -7px; right: 12%; }
+    .inside { position: absolute; inset: 0; display: grid; place-content: center; gap: 12px; padding: 25px; }
+    .inside strong { font-size: 12px; letter-spacing: .3em; font-weight: 400; color: #777; }
+    .inside span { font-size: 16px; letter-spacing: .14em; }
+    .quote { margin: 0 0 42px; color: #858585; font-size: 13px; letter-spacing: .08em; }
+    .continue, .check {
+      border: 1px solid #777; background: transparent; color: #eee; padding: 12px 22px;
+      font-size: 12px; letter-spacing: .18em; cursor: pointer;
+    }
+    .continue:hover, .check:hover { background: #eee; color: #050505; }
+    .answer-area { display: none; margin: 25px auto 0; }
+    input {
+      width: 145px; padding: 12px; background: transparent; border: 1px solid #555;
+      color: white; text-align: center; font-size: 16px; outline: none;
+    }
+    input:focus { border-color: #ddd; }
+    .check { margin-left: 8px; }
+    .feedback { min-height: 20px; margin-top: 15px; color: #999; font-size: 12px; }
+    .success { display: none; margin: 32px auto 0; padding: 22px 14px; border-top: 1px solid #444; }
+    .success h2 { font-size: 12px; letter-spacing: .25em; font-weight: 400; }
+    .fragment { margin: 15px 0 24px; font-size: 23px; letter-spacing: .18em; }
+    .next-link { color: #eee; font-size: 13px; text-underline-offset: 5px; }
+    footer { margin-top: 58px; color: #555; font: 10px monospace; letter-spacing: .2em; }
+    @media (max-width: 420px) {
+      .frame { height: 220px; }
+      .statement { font-size: 15px; }
+      .check { margin: 12px 0 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="logo" aria-label="Треугольник">△</div>
+    <div class="brand">517</div>
+    <h1 class="archive-title">АРХИВ №01</h1>
+    <p class="statement">Первый архив открыт.<br>Не все элементы здесь случайны.</p>
+
+    <section class="frame" aria-label="Архивная рамка">
+      <span class="start" aria-hidden="true"></span>
+      <!-- Скрытая последовательность: ..... .---- = 51 -->
+      <span class="symbol s1" aria-hidden="true">·</span>
+      <span class="symbol s2" aria-hidden="true">·</span>
+      <span class="symbol s3" aria-hidden="true">·</span>
+      <span class="symbol s4" aria-hidden="true">·</span>
+      <span class="symbol s5" aria-hidden="true">·</span>
+      <span class="symbol s6" aria-hidden="true">·</span>
+      <span class="symbol s7" aria-hidden="true">—</span>
+      <span class="symbol s8" aria-hidden="true">—</span>
+      <span class="symbol s9" aria-hidden="true">—</span>
+      <span class="symbol s10" aria-hidden="true">—</span>
+      <div class="inside">
+        <strong>ЗАПИСЬ 01</strong>
+        <span>СОВПАДЕНИЙ<br>НЕ СУЩЕСТВУЕТ</span>
+      </div>
+    </section>
+
+    <p class="quote">— Фрагмент архива №01</p>
+    <button class="continue" id="continueBtn" type="button">ПРОДОЛЖИТЬ</button>
+
+    <form class="answer-area" id="answerForm">
+      <label for="answer" style="display:block;margin-bottom:12px;color:#999;font-size:12px;letter-spacing:.12em">ВВЕДИТЕ НАЙДЕННОЕ</label>
+      <input id="answer" name="answer" inputmode="numeric" autocomplete="off" maxlength="2" aria-label="Ответ">
+      <button class="check" type="submit">ПРОВЕРИТЬ</button>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+    </form>
+
+    <section class="success" id="success" aria-live="polite">
+      <h2>ДОСТУП ПОДТВЕРЖДЁН</h2>
+      <div class="fragment">ФРАГМЕНТ №01: 51</div>
+      <p style="color:#999;font-size:12px;letter-spacing:.15em">СЛЕДУЮЩИЙ АРХИВ</p>
+      <a class="next-link" href="https://cicada517-source.github.io/Website-517-2/">ОТКРЫТЬ АРХИВ №02</a>
+    </section>
+
+    <footer>517 / ARCHIVE SYSTEM</footer>
+  </main>
+  <script>
+    const continueBtn = document.getElementById('continueBtn');
+    const answerForm = document.getElementById('answerForm');
+    const answerInput = document.getElementById('answer');
+    const feedback = document.getElementById('feedback');
+    const success = document.getElementById('success');
+
+    continueBtn.addEventListener('click', () => {
+      answerForm.style.display = 'block';
+      continueBtn.style.display = 'none';
+      answerInput.focus();
+    });
+
+    answerForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (answerInput.value.trim() === '51') {
+        success.style.display = 'block';
+        answerForm.style.display = 'none';
+      } else {
+        feedback.textContent = 'Ответ не принят.';
+        answerInput.value = '';
+        answerInput.focus();
+      }
+    });
+  </script>
+</body>
+</html>
